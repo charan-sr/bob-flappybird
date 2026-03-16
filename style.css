@@ -1,0 +1,186 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    touch-action: none; /* prevent scroll/zoom interfering with game taps */
+    user-select: none;
+}
+
+.background {
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(to bottom, #87CEEB 0%, #b0e0f7 50%, #d4f1c0 100%);
+    position: fixed;
+    z-index: 1;
+}
+
+.bird {
+    height: 60px;
+    width: 80px;
+    position: fixed;
+    top: 40vh;
+    left: 30vw;
+    z-index: 100;
+    background: radial-gradient(circle at 30% 30%, #FFD700, #FFA500);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8), inset -2px -2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s ease-in-out;
+    object-fit: contain;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.bird:hover {
+    box-shadow: 0 0 25px rgba(255, 215, 0, 1), inset -2px -2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.pipe_sprite {
+    position: fixed;
+    top: 40vh;
+    left: 100vw;
+    height: 70vh;
+    width: 80px;
+    z-index: 5;
+    background: url('pipe.jpg');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    box-shadow: -3px 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.message {
+    position: fixed;
+    z-index: 50;
+    height: 10vh;
+    font-size: clamp(3rem, 10vw, 10vh);
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.3);
+    top: 12vh;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    animation: messageFloat 0.6s ease-out;
+    white-space: nowrap;
+}
+
+@keyframes messageFloat {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.score {
+    position: fixed;
+    z-index: 50;
+    top: 1.5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.5rem 1.5rem;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 30px;
+    backdrop-filter: blur(8px);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    white-space: nowrap;
+}
+
+.score_title {
+    color: #fff;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.score_val {
+    color: #FFD700;
+    font-weight: 900;
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+    min-width: 2ch;
+    text-align: center;
+}
+
+.best_score {
+    color: #87CEEB;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    font-weight: 600;
+    border-left: 2px solid rgba(255,255,255,0.2);
+    padding-left: 1rem;
+}
+
+@keyframes fall {
+    0% { 
+        transform: rotate(0deg);
+        filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+    }
+    50% {
+        filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.6));
+    }
+    100% { 
+        transform: rotate(90deg);
+        filter: drop-shadow(0 0 20px rgba(255, 0, 0, 1));
+    }
+}
+
+.game-over-bird {
+    animation: fall 0.5s forwards;
+}
+
+@keyframes groundVibration {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-2px); }
+    75% { transform: translateY(2px); }
+}
+
+.vibrate {
+    animation: groundVibration 0.3s;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .bird {
+        height: 50px;
+        width: 70px;
+        left: 20vw;
+    }
+    
+    .pipe_sprite {
+        width: 5vh;
+    }
+    
+    .message {
+        font-size: clamp(2rem, 8vw, 6vh);
+    }
+    
+    .score {
+        font-size: clamp(1rem, 5vw, 5vh);
+        top: 1vh;
+        left: 1vw;
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .bird {
+        height: 40px;
+        width: 60px;
+        left: 15vw;
+    }
+    
+    .score {
+        font-size: 0.9rem;
+        padding: 0.3rem;
+    }
+}
